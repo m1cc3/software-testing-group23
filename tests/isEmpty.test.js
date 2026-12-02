@@ -5,12 +5,20 @@ describe('isEmpty function', () => {
         expect(isEmpty(null)).toBe(true);
     })
 
+    test('returns true for undefined input', () => {
+        expect(isEmpty(undefined)).toBe(true);
+    })
+
     test('returns true for an empty array', () => {
         expect(isEmpty([])).toBe(true);
     })
 
     test('returns false for an array containing zero', () => {
         expect(isEmpty([0])).toBe(false);
+    })
+
+    test ('returns false for an array with length 1', () => {
+        expect(isEmpty(Array(1))).toBe(false);
     })
 
     test('returns true for an empty string', () => {
@@ -21,8 +29,16 @@ describe('isEmpty function', () => {
         expect(isEmpty(' ')).toBe(false);
     })
 
+    test('returns false for normal string', () => {
+        expect(isEmpty('abc')).toBe(false);
+    })
+
     test('returns false for object with property whose values is undefined', () => {
         expect(isEmpty({ a: undefined})).toBe(false);
+    })
+
+    test('returns true for empty object', () => {
+        expect(isEmpty({})).toBe(true);
     })
 
     test('returns true for an empty map', () => {

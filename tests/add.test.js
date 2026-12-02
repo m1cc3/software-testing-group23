@@ -1,6 +1,6 @@
 import add from '../src/add.js'
 
-describe('add fuction', () => {
+describe('add fuction (based on phase 1 plan)', () => {
     test('adds two positive integers', () => {
         expect(add(5, 4)).toBe(9)
     });
@@ -25,5 +25,28 @@ describe('add fuction', () => {
     });
     test('default value is returned when both arguments are undefined', () => {
         expect(add()).toBe(0)
+    })
+})
+
+describe('add (Additional AI generated test suite)', () => {
+    test('returns the second operand when the first is undefined', () => {
+        expect(add(undefined, -4)).toBe(-4)
+    })
+
+    test('preserves negative zero when both operands are negative zero', () => {
+        expect(add(-0, -0)).toBe(-0)
+    })
+
+    test('overflows to positive infinity', () => {
+        expect(add(Number.MAX_VALUE, Number.MAX_VALUE)).toBe(Infinity)
+    })
+
+    test('returns NaN for opposite infinities', () => {
+        expect(add(Infinity, -Infinity)).toBeNaN()
+    })
+
+    test('propagates NaN from either operand', () => {
+        expect(add(NaN, 1)).toBeNaN()
+        expect(add(1, NaN)).toBeNaN()
     })
 })

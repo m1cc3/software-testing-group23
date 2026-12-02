@@ -1,6 +1,6 @@
 import toNumber from '../src/toNumber';
 
-describe('toNumber function', () => {
+describe('toNumber function (based on phase 1 plan)', () => {
   test('number is returned as it is', () => {
     expect(toNumber(2)).toBe(2)
   });
@@ -43,4 +43,35 @@ describe('toNumber function', () => {
     };
     expect(toNumber(input)).toBe(55)
   });
+})
+
+describe('toNumber (Additional AI generated test suite)', () => {
+  test.each([
+    ['\t0B110\n', 6],
+    ['\n0O20\t', 16],
+    ['0x2A', 42],
+    ['-0', -0],
+  ])('converts %j to %p', (input, expected) => {
+    expect(toNumber(input)).toBe(expected)
+  })
+
+  test.each(['+0x2A', '-0X2A', '0b102', '0o18'])('rejects %j', (input) => {
+    expect(toNumber(input)).toBeNaN()
+  })
+
+  test.each([[true, 1], [false, 0], [undefined, NaN]])(
+    'converts %p to %p', (input, expected) => {
+      expect(toNumber(input)).toBe(expected)
+    }
+  )
+
+  test('converts the string representation of the object returned by valueOf', () => {
+    const input = { valueOf: () => ({ toString: () => '0b11' }) }
+    expect(toNumber(input)).toBe(3)
+  })
+
+  test('uses toString when valueOf is unavailable', () => {
+    const input = { valueOf: undefined, toString: () => '12' }
+    expect(toNumber(input)).toBe(12)
+  })
 })

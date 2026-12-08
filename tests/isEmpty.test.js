@@ -1,5 +1,7 @@
 import isEmpty from '../src/isEmpty.js'
 
+function TestObj() {}
+
 describe('isEmpty function', () => {
     test('returns true for null input', () => {
         expect(isEmpty(null)).toBe(true);
@@ -55,6 +57,26 @@ describe('isEmpty function', () => {
 
     test('returns false for set containing null value', () => {
         expect(isEmpty(new Set([null]))).toBe(false);
+    })
+
+    test('returns true when object has only inherited property', () => {
+        expect(isEmpty(Object.create({ a: 1}))).toBe(true);
+    })
+
+    test('returns false when object has null-prototype property', () => {
+        expect(isEmpty(Object.assign(Object.create(null), {b: 2}))).toBe(false);
+    })
+
+    test('returns true for empty prototype object', () => {
+        expect(isEmpty(isEmpty(TestObj.prototype))).toBe(true);
+    })
+
+    test('returns true for prototype object with assigned value', () => {
+        expect(isEmpty(isEmpty(TestObj.prototype.c = 3))).toBe(true);
+    })
+
+    test('returns false for object with symbol key property', () => {
+        expect(isEmpty(isEmpty({[Symbol('d')]: 1}))).toBe(true);
     })
 })
 
